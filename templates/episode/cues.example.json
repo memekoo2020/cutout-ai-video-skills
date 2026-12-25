@@ -1,0 +1,8 @@
+[
+  { "t": 0.12, "file": "paper-slide.wav", "vol": 0.28, "note": "开场纸条拍入" },
+  { "t": 1.10, "file": "paper-slap.wav", "vol": 0.30, "note": "核心大红纸条重音" },
+  { "t": 4.85, "file": "paper-slice.wav", "vol": 0.30, "note": "彩纸条横扫转场" },
+  { "t": 5.20, "file": "camera-shutter.wav", "vol": 0.28, "note": "抄作业卡快门提示" },
+  { "t": 9.85, "file": "wind-swoosh.wav", "vol": 0.26, "note": "撕纸切入结尾" },
+  { "t": 10.90, "file": "ui-pop.wav", "vol": 0.26, "note": "下期预告橙条弹出" }
+]

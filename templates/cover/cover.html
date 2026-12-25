@@ -1,0 +1,827 @@
+﻿<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>复古剪纸固定封面模板 · 版式A (1920x1080)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+    background: #e8e0d0;
+    font-family: "Source Han Sans CN", "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  #stage {
+    position: relative;
+    width: 1920px;
+    height: 1080px;
+    overflow: hidden;
+  }
+  #bg-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1920px;
+    height: 1080px;
+    display: block;
+    z-index: 1;
+  }
+
+  /* 顶部系列标签 */
+  #series-badge {
+    position: absolute;
+    left: 96px;
+    top: 60px;
+    z-index: 20;
+    display: inline-flex;
+    align-items: center;
+    gap: 20px;
+    background: #132d4a;
+    color: #f4ecdb;
+    padding: 16px 34px;
+    transform: rotate(-1.5deg);
+    box-shadow: 0 10px 22px rgba(20, 14, 10, 0.24);
+    clip-path: polygon(0% 3%, 99% 0%, 100% 96%, 1% 100%);
+  }
+  #badge-text {
+    font-size: 40px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    line-height: 1;
+  }
+  #badge-en {
+    font-family: "DIN Condensed", "Bahnschrift", "Arial Narrow", sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: rgba(244, 236, 219, 0.72);
+    border-left: 2px solid rgba(244, 236, 219, 0.35);
+    padding-left: 18px;
+    line-height: 1;
+  }
+
+  /* 左侧三行错落复古剪字条 */
+  #left-col {
+    position: absolute;
+    left: 96px;
+    top: 184px;
+    width: 1030px;
+    z-index: 25;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+  .cut-strip {
+    display: inline-flex;
+    align-items: center;
+    white-space: nowrap;
+    line-height: 1.08;
+    box-shadow: 0 16px 32px rgba(34, 20, 20, 0.24), 0 3px 6px rgba(34, 20, 20, 0.14);
+  }
+  #strip-1 {
+    background: #f4ecdb;
+    color: #221414;
+    font-size: 106px;
+    font-weight: 900;
+    padding: 20px 42px 24px;
+    letter-spacing: 2px;
+    transform: rotate(-1.6deg);
+    clip-path: polygon(0.5% 2%, 99.5% 0%, 100% 97%, 0% 100%);
+  }
+  #strip-2 {
+    background: #d41928;
+    color: #f4ecdb;
+    font-size: 132px;
+    font-weight: 900;
+    padding: 20px 48px 26px;
+    margin-left: 26px;
+    letter-spacing: 3px;
+    transform: rotate(1.3deg);
+    clip-path: polygon(0% 0%, 100% 3%, 99% 100%, 0.6% 97%);
+  }
+  #strip-3 {
+    background: #132d4a;
+    color: #f4ecdb;
+    font-size: 84px;
+    font-weight: 900;
+    padding: 22px 38px 24px;
+    margin-left: 6px;
+    letter-spacing: 2px;
+    transform: rotate(-0.8deg);
+    gap: 16px;
+    clip-path: polygon(0.4% 2%, 100% 0%, 99.5% 98%, 0% 99%);
+  }
+  .hl-chip {
+    display: inline-block;
+    background: #ef7200;
+    color: #100704;
+    padding: 6px 24px 10px;
+    transform: rotate(1.6deg);
+    box-shadow: 0 6px 14px rgba(16, 7, 4, 0.28);
+    clip-path: polygon(1% 4%, 99% 0%, 100% 96%, 0% 100%);
+  }
+  #sub-strip {
+    margin-top: 12px;
+    margin-left: 12px;
+    background: #dacdb3;
+    color: #221414;
+    font-size: 38px;
+    font-weight: 800;
+    padding: 16px 32px;
+    letter-spacing: 1px;
+    transform: rotate(0.6deg);
+    border-left: 10px solid #ef7200;
+    box-shadow: 0 10px 22px rgba(34, 20, 20, 0.18);
+  }
+
+  /* 右侧视觉展示区 */
+  #right-col {
+    position: absolute;
+    left: 1120px;
+    top: 110px;
+    width: 720px;
+    height: 860px;
+    z-index: 15;
+  }
+  #navy-star {
+    position: absolute;
+    left: -145px;
+    top: -72px;
+    width: 790px;
+    height: 790px;
+    transform: rotate(-16deg);
+    filter: drop-shadow(0 20px 30px rgba(19, 45, 74, 0.28));
+    z-index: 1;
+  }
+  #orange-arrow {
+    position: absolute;
+    left: -102px;
+    top: 296px;
+    width: 170px;
+    height: 110px;
+    z-index: 35;
+    transform: rotate(-6deg);
+    filter: drop-shadow(0 10px 16px rgba(34, 20, 20, 0.26));
+  }
+  #showcase-card {
+    position: absolute;
+    left: 64px;
+    top: 112px;
+    width: 600px;
+    height: 650px;
+    background: #f3f2ee;
+    padding: 22px 22px 104px 22px;
+    transform: rotate(2.6deg);
+    box-shadow: 0 26px 48px rgba(34, 20, 20, 0.28), 0 6px 12px rgba(34, 20, 20, 0.16);
+    z-index: 20;
+  }
+  /* 复古胶带贴纸 */
+  .tape {
+    position: absolute;
+    width: 170px;
+    height: 44px;
+    background: rgba(218, 205, 179, 0.88);
+    box-shadow: 0 4px 10px rgba(34, 20, 20, 0.14);
+    z-index: 30;
+  }
+  .tape-top {
+    left: 215px;
+    top: -22px;
+    transform: rotate(-3.5deg);
+    clip-path: polygon(2% 0%, 98% 4%, 100% 95%, 0% 100%);
+  }
+  #card-media-box {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: #eddcc0;
+    overflow: hidden;
+    border: 2px solid rgba(34, 20, 20, 0.12);
+  }
+  #card-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  #stipple-canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  #card-compare {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: none;
+    flex-direction: column;
+    gap: 10px;
+    background: #f3f2ee;
+  }
+  .cmp-panel {
+    position: relative;
+    flex: 1;
+    width: 100%;
+    overflow: hidden;
+    background: #1a1d24;
+  }
+  .cmp-panel img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  #cmp-before-img {
+    object-position: 50% 50%;
+    filter: saturate(0.82) contrast(0.95);
+  }
+  #cmp-after-img {
+    object-position: 50% 18%;
+  }
+  .cmp-label {
+    position: absolute;
+    left: 14px;
+    top: 12px;
+    z-index: 6;
+    font-size: 24px;
+    font-weight: 900;
+    padding: 6px 14px;
+    letter-spacing: 1px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.32);
+  }
+  #cmp-before-label {
+    background: rgba(34, 20, 20, 0.88);
+    color: #f4ecdb;
+  }
+  #cmp-after-label {
+    background: #d41928;
+    color: #f4ecdb;
+  }
+  #cmp-vs {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) rotate(-4deg);
+    z-index: 10;
+    background: #ef7200;
+    color: #100704;
+    font-size: 28px;
+    font-weight: 900;
+    padding: 6px 20px;
+    border: 4px solid #f3f2ee;
+    box-shadow: 0 6px 16px rgba(16, 7, 4, 0.34);
+    white-space: nowrap;
+  }
+  #card-tag {
+    position: absolute;
+    right: -28px;
+    top: 34px;
+    z-index: 32;
+    background: #ef7200;
+    color: #100704;
+    font-family: "DIN Condensed", "Bahnschrift", "Microsoft YaHei", sans-serif;
+    font-size: 56px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    padding: 10px 28px;
+    transform: rotate(6.5deg);
+    box-shadow: 0 12px 24px rgba(34, 20, 20, 0.26);
+    clip-path: polygon(1% 3%, 99% 0%, 100% 97%, 0% 100%);
+  }
+  #card-caption {
+    position: absolute;
+    left: 22px;
+    right: 22px;
+    bottom: 24px;
+    text-align: center;
+    font-size: 34px;
+    font-weight: 900;
+    color: #221414;
+    letter-spacing: 1px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* 左下角常驻个人 IP 复古剪纸落款章 */
+  #ip-signature {
+    position: absolute;
+    left: 96px;
+    bottom: 48px;
+    z-index: 30;
+    display: inline-flex;
+    align-items: center;
+    gap: 18px;
+  }
+  #ip-avatar-wrap {
+    width: 102px;
+    height: 102px;
+    border-radius: 50%;
+    border: 6px solid #f3f2ee;
+    box-shadow: 0 10px 22px rgba(34, 20, 20, 0.28);
+    overflow: hidden;
+    transform: rotate(-2deg);
+    background: #e8e0d0;
+    flex: 0 0 auto;
+  }
+  #ip-avatar-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 22%;
+    transform: scale(1.18);
+    filter: contrast(1.04) saturate(0.92);
+    display: block;
+  }
+  #ip-plate {
+    background: #f4ecdb;
+    padding: 12px 26px 14px;
+    transform: rotate(-0.8deg);
+    box-shadow: 0 10px 22px rgba(34, 20, 20, 0.22);
+    clip-path: polygon(0.5% 3%, 99.5% 0%, 100% 97%, 0% 100%);
+    display: inline-flex;
+    align-items: center;
+    gap: 14px;
+  }
+  #ip-name {
+    font-size: 38px;
+    font-weight: 900;
+    color: #221414;
+    letter-spacing: 1px;
+    line-height: 1;
+  }
+  #ip-stamp {
+    background: #d41928;
+    color: #f4ecdb;
+    font-size: 20px;
+    font-weight: 900;
+    padding: 4px 10px;
+    line-height: 1;
+    transform: rotate(3deg);
+    box-shadow: 0 3px 6px rgba(34, 20, 20, 0.20);
+  }
+  #ip-tagline {
+    font-size: 24px;
+    font-weight: 700;
+    color: #5a5248;
+    border-left: 2px solid rgba(34, 20, 20, 0.18);
+    padding-left: 14px;
+    line-height: 1;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="bg-canvas" width="1920" height="1080"></canvas>
+
+  <div id="series-badge">
+    <span id="badge-text">小白AI辞典 · EP01</span>
+    <span id="badge-en">AI FOR BEGINNERS</span>
+  </div>
+
+  <div id="left-col">
+    <div id="strip-1" class="cut-strip">别人出电影大片</div>
+    <div id="strip-2" class="cut-strip">你用像鬼畜？</div>
+    <div id="strip-3" class="cut-strip">
+      <span id="l3-pre">看懂</span>
+      <span id="l3-hl" class="hl-chip">提示词</span>
+      <span id="l3-suf">1招逆袭</span>
+    </div>
+    <div id="sub-strip">大白话讲透 Prompt · 现场前后对比实操</div>
+  </div>
+
+  <div id="right-col">
+    <svg id="navy-star" viewBox="0 0 200 200" aria-hidden="true">
+      <polygon
+        points="100,8 124,69 190,72 138,113 156,178 100,141 44,178 62,113 10,72 76,69"
+        fill="#1d3b61"
+      />
+    </svg>
+
+    <svg id="orange-arrow" viewBox="0 0 170 110" aria-hidden="true">
+      <path d="M8,52 L112,44 L106,18 L162,54 L109,94 L113,66 L10,72 Z" fill="#ef7200" />
+    </svg>
+
+    <div id="showcase-card">
+      <div class="tape tape-top"></div>
+      <div id="card-tag">= PROMPT</div>
+      <div id="card-media-box">
+        <div id="card-compare">
+          <div class="cmp-panel">
+            <img id="cmp-before-img" alt="before" />
+            <span id="cmp-before-label" class="cmp-label">随手6字 ❌</span>
+          </div>
+          <div id="cmp-vs">↓ 多加3句话</div>
+          <div class="cmp-panel">
+            <img id="cmp-after-img" alt="after" />
+            <span id="cmp-after-label" class="cmp-label">3句大白话 ✓</span>
+          </div>
+        </div>
+        <img id="card-img" alt="cover visual" />
+        <canvas id="stipple-canvas" width="556" height="524"></canvas>
+      </div>
+      <div id="card-caption">派活清单写对了，AI 瞬间开窍</div>
+    </div>
+  </div>
+
+  <div id="ip-signature">
+    <div id="ip-avatar-wrap">
+      <img id="ip-avatar-img" src="assets/avatar-placeholder.svg" alt="你的频道名" />
+    </div>
+    <div id="ip-plate">
+      <span id="ip-name">你的频道名</span>
+      <span id="ip-stamp">原创</span>
+      <span id="ip-tagline">大白话带小白玩转AI</span>
+    </div>
+  </div>
+</div>
+
+<script>
+(function () {
+  const DEFAULT_DATA = {
+    badge: "小白AI辞典 · EP01",
+    badgeEn: "AI FOR BEGINNERS",
+    line1: "别人出电影大片",
+    line2: "你用像鬼畜？",
+    line2Color: "#d41928",
+    line3Prefix: "看懂",
+    line3Highlight: "提示词",
+    line3Suffix: "1招逆袭",
+    subline: "大白话讲透 Prompt · 现场前后对比实操",
+    rightTag: "= PROMPT",
+    rightCaption: "派活清单写对了，AI 瞬间开窍",
+    rightImage: "",
+    ipName: "你的频道名",
+    ipTagline: "大白话带小白玩转AI",
+    ipAvatar: "assets/avatar-placeholder.svg"
+  };
+
+  function parseHashData() {
+    const h = window.location.hash || "";
+    const m = h.match(/data=([^&]+)/);
+    if (!m) return DEFAULT_DATA;
+    try {
+      const bin = atob(decodeURIComponent(m[1]));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      const json = new TextDecoder("utf-8").decode(bytes);
+      return Object.assign({}, DEFAULT_DATA, JSON.parse(json));
+    } catch (e) {
+      return DEFAULT_DATA;
+    }
+  }
+
+  function mulberry32(seed) {
+    let a = seed >>> 0;
+    return function () {
+      a |= 0;
+      a = (a + 0x6D2B79F5) | 0;
+      let t = Math.imul(a ^ (a >>> 15), 1 | a);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function drawCrumpledPaper() {
+    const cv = document.getElementById("bg-canvas");
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    const rng = mulberry32(20261225);
+
+    ctx.fillStyle = "#e8e0d0";
+    ctx.fillRect(0, 0, W, H);
+
+    // 柔和纸张折痕明暗面（三角网格揉皱感）
+    const cols = 10, rows = 6;
+    const pts = [];
+    for (let r = 0; r <= rows; r++) {
+      pts[r] = [];
+      for (let c = 0; c <= cols; c++) {
+        const jx = (c === 0 || c === cols) ? 0 : (rng() - 0.5) * 140;
+        const jy = (r === 0 || r === rows) ? 0 : (rng() - 0.5) * 120;
+        pts[r][c] = { x: (W / cols) * c + jx, y: (H / rows) * r + jy };
+      }
+    }
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const p00 = pts[r][c], p10 = pts[r][c + 1], p01 = pts[r + 1][c], p11 = pts[r + 1][c + 1];
+        const tris = [[p00, p10, p11], [p00, p11, p01]];
+        for (const tri of tris) {
+          const shade = (rng() - 0.5) * 26;
+          const R = Math.min(255, Math.max(0, Math.round(232 + shade)));
+          const G = Math.min(255, Math.max(0, Math.round(224 + shade * 0.94)));
+          const B = Math.min(255, Math.max(0, Math.round(208 + shade * 0.85)));
+          ctx.beginPath();
+          ctx.moveTo(tri[0].x, tri[0].y);
+          ctx.lineTo(tri[1].x, tri[1].y);
+          ctx.lineTo(tri[2].x, tri[2].y);
+          ctx.closePath();
+          ctx.fillStyle = `rgb(${R},${G},${B})`;
+          ctx.fill();
+          ctx.strokeStyle = "rgba(120, 104, 84, 0.06)";
+          ctx.lineWidth = 1.2;
+          ctx.stroke();
+        }
+      }
+    }
+
+    // 纸纤维细颗粒噪点
+    const grain = document.createElement("canvas");
+    grain.width = 240; grain.height = 240;
+    const gctx = grain.getContext("2d");
+    const img = gctx.createImageData(240, 240);
+    for (let i = 0; i < img.data.length; i += 4) {
+      const v = rng() > 0.5 ? 255 : 40;
+      img.data[i] = v;
+      img.data[i + 1] = v - 6;
+      img.data[i + 2] = v - 14;
+      img.data[i + 3] = Math.floor(rng() * 18);
+    }
+    gctx.putImageData(img, 0, 0);
+    ctx.fillStyle = ctx.createPattern(grain, "repeat");
+    ctx.fillRect(0, 0, W, H);
+
+    // 柔和四周暖暗角
+    const vig = ctx.createRadialGradient(W * 0.48, H * 0.48, W * 0.28, W * 0.5, H * 0.5, W * 0.72);
+    vig.addColorStop(0, "rgba(255, 250, 240, 0.10)");
+    vig.addColorStop(1, "rgba(74, 58, 40, 0.20)");
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, W, H);
+
+    // 点缀少量剪纸碎纸片与小圆点
+    const scraps = [
+      { x: 1050, y: 112, w: 34, h: 14, rot: 0.42, col: "#ef7200" },
+      { x: 116, y: 970, w: 46, h: 16, rot: -0.25, col: "#132d4a" },
+      { x: 960, y: 975, w: 28, h: 28, rot: 0.55, col: "#f4ecdb" },
+      { x: 1835, y: 950, w: 38, h: 16, rot: -0.5, col: "#ef7200" },
+      { x: 1790, y: 86, w: 26, h: 26, rot: 0.3, col: "#f4ecdb" },
+      { x: 1085, y: 790, w: 18, h: 18, rot: 0.2, col: "#d41928" }
+    ];
+    for (const s of scraps) {
+      ctx.save();
+      ctx.translate(s.x, s.y);
+      ctx.rotate(s.rot);
+      ctx.shadowColor = "rgba(34,20,20,0.22)";
+      ctx.shadowBlur = 10;
+      ctx.shadowOffsetY = 5;
+      ctx.fillStyle = s.col;
+      ctx.fillRect(-s.w / 2, -s.h / 2, s.w, s.h);
+      ctx.restore();
+    }
+  }
+
+  // 右侧默认复古颗粒网点剪影插画（黑白网点机器人 + 派活清单剪报，带粗白剪纸边）
+  function drawStippleRobotCard() {
+    const cv = document.getElementById("stipple-canvas");
+    const ctx = cv.getContext("2d");
+    const W = cv.width, H = cv.height;
+    const rng = mulberry32(998123);
+
+    // 卡内暖奶油斜纹底
+    ctx.fillStyle = "#eddcc0";
+    ctx.fillRect(0, 0, W, H);
+
+    // 背后斜排横线笔记本纹理
+    ctx.strokeStyle = "rgba(19, 45, 74, 0.08)";
+    ctx.lineWidth = 2;
+    for (let y = 36; y < H; y += 34) {
+      ctx.beginPath();
+      ctx.moveTo(24, y);
+      ctx.lineTo(W - 24, y);
+      ctx.stroke();
+    }
+
+    // 背后装饰斜条（藏蓝 + 橙）
+    ctx.save();
+    ctx.translate(W * 0.5, H * 0.54);
+    ctx.rotate(-0.18);
+    ctx.fillStyle = "#132d4a";
+    ctx.fillRect(-240, -56, 480, 112);
+    ctx.restore();
+
+    // 1) 在离屏画布画灰度机器人明暗，再转成复古粗颗粒网点 + 折线白边
+    const off = document.createElement("canvas");
+    off.width = W; off.height = H;
+    const octx = off.getContext("2d");
+
+    // 剪影外形路径辅助
+    function robotSilhouette(c, pad) {
+      c.beginPath();
+      // 天线球 + 杆
+      c.arc(278, 92, 18 + pad, 0, Math.PI * 2);
+      c.rect(270 - pad, 104 - pad, 16 + pad * 2, 42 + pad * 2);
+      // 头部圆角矩形
+      c.roundRect(142 - pad, 144 - pad, 272 + pad * 2, 204 + pad * 2, 34 + pad);
+      // 左右耳朵
+      c.roundRect(114 - pad, 206 - pad, 30 + pad * 2, 74 + pad * 2, 10 + pad);
+      c.roundRect(412 - pad, 206 - pad, 30 + pad * 2, 74 + pad * 2, 10 + pad);
+      // 脖子与肩膀
+      c.rect(240 - pad, 348 - pad, 76 + pad * 2, 34 + pad * 2);
+      c.roundRect(166 - pad, 378 - pad, 224 + pad * 2, 112 + pad * 2, 28 + pad);
+    }
+
+    // 先画厚重手工剪纸白边 + 投影
+    ctx.save();
+    ctx.shadowColor = "rgba(34, 20, 20, 0.30)";
+    ctx.shadowBlur = 22;
+    ctx.shadowOffsetY = 12;
+    ctx.fillStyle = "#f3f2ee";
+    robotSilhouette(ctx, 18);
+    ctx.fill();
+    ctx.restore();
+
+    // 在离屏画灰度明暗图（暗=黑点密，亮=白纸）
+    octx.fillStyle = "#ffffff";
+    octx.fillRect(0, 0, W, H);
+
+    // 头部立体渐变明暗
+    const gHead = octx.createLinearGradient(142, 144, 414, 348);
+    gHead.addColorStop(0, "#d9dce2");
+    gHead.addColorStop(0.55, "#b3bac4");
+    gHead.addColorStop(1, "#5c6470");
+    octx.fillStyle = gHead;
+    octx.beginPath();
+    octx.roundRect(142, 144, 272, 204, 34);
+    octx.fill();
+
+    // 耳朵 & 天线 & 肩膀
+    octx.fillStyle = "#58606c";
+    octx.beginPath();
+    octx.arc(278, 92, 18, 0, Math.PI * 2);
+    octx.rect(270, 104, 16, 42);
+    octx.roundRect(114, 206, 30, 74, 10);
+    octx.roundRect(412, 206, 30, 74, 10);
+    octx.rect(240, 348, 76, 34);
+    octx.fill();
+
+    const gBody = octx.createLinearGradient(166, 378, 390, 490);
+    gBody.addColorStop(0, "#c8cdd6");
+    gBody.addColorStop(1, "#4e5662");
+    octx.fillStyle = gBody;
+    octx.beginPath();
+    octx.roundRect(166, 378, 224, 112, 28);
+    octx.fill();
+
+    // 脸部高光窗 + 圆大眼 + 机械嘴
+    octx.fillStyle = "#f3f4f6";
+    octx.beginPath();
+    octx.roundRect(172, 174, 212, 144, 22);
+    octx.fill();
+
+    // 眼睛黑框与眼珠
+    for (const ex of [228, 328]) {
+      octx.fillStyle = "#181c24";
+      octx.beginPath();
+      octx.arc(ex, 232, 30, 0, Math.PI * 2);
+      octx.fill();
+      octx.fillStyle = "#f7f7f8";
+      octx.beginPath();
+      octx.arc(ex, 232, 16, 0, Math.PI * 2);
+      octx.fill();
+      octx.fillStyle = "#111318";
+      octx.beginPath();
+      octx.arc(ex + 3, 232, 8, 0, Math.PI * 2);
+      octx.fill();
+    }
+    // 嘴巴网格条
+    octx.fillStyle = "#1b2028";
+    octx.beginPath();
+    octx.roundRect(224, 278, 108, 24, 8);
+    octx.fill();
+    octx.fillStyle = "#e5e7eb";
+    for (let mx = 236; mx < 322; mx += 18) {
+      octx.fillRect(mx, 283, 8, 14);
+    }
+
+    // 把离屏灰度图转为复古颗粒网点贴回主画布（裁切在机器人轮廓内）
+    const srcData = octx.getImageData(0, 0, W, H).data;
+    ctx.save();
+    robotSilhouette(ctx, 2);
+    ctx.clip();
+    ctx.fillStyle = "#f2f1ec";
+    ctx.fillRect(0, 0, W, H);
+
+    // 粗颗粒随机网点（Stipple Halftone）
+    const step = 4;
+    for (let y = 65; y < 500; y += step) {
+      for (let x = 105; x < 455; x += step) {
+        const idx = (y * W + x) * 4;
+        const lum = srcData[idx] / 255; // 0=黑 1=白
+        const darkness = 1 - lum;
+        if (darkness > 0.08) {
+          const r = darkness * 2.55;
+          const jx = (rng() - 0.5) * 1.4;
+          const jy = (rng() - 0.5) * 1.4;
+          ctx.fillStyle = darkness > 0.72 ? "#1b1d22" : "#3a404c";
+          ctx.beginPath();
+          ctx.arc(x + jx, y + jy, r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }
+    // 粗线条外描边增强版画感
+    ctx.strokeStyle = "#221414";
+    ctx.lineWidth = 4;
+    ctx.beginPath();
+    ctx.roundRect(142, 144, 272, 204, 34);
+    ctx.stroke();
+    ctx.restore();
+
+    // 胸口贴一块亮橙色「AI」小纸片（还原 4_复古剪纸.gif 标志性细节）
+    ctx.save();
+    ctx.translate(338, 428);
+    ctx.rotate(-0.10);
+    ctx.shadowColor = "rgba(16,7,4,0.28)";
+    ctx.shadowBlur = 12;
+    ctx.shadowOffsetY = 6;
+    ctx.fillStyle = "#ef7200";
+    ctx.fillRect(-42, -32, 84, 64);
+    ctx.shadowColor = "transparent";
+    ctx.fillStyle = "#100704";
+    ctx.font = '900 40px "Microsoft YaHei", sans-serif';
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText("AI", 0, 2);
+    ctx.restore();
+
+    // 左下角贴一张迷你「派活清单」牛皮纸便利贴
+    ctx.save();
+    ctx.translate(124, 422);
+    ctx.rotate(-0.08);
+    ctx.shadowColor = "rgba(34,20,20,0.25)";
+    ctx.shadowBlur = 14;
+    ctx.shadowOffsetY = 7;
+    ctx.fillStyle = "#f4ecdb";
+    ctx.fillRect(-94, -54, 188, 108);
+    ctx.shadowColor = "transparent";
+    ctx.fillStyle = "#132d4a";
+    ctx.fillRect(-94, -54, 188, 28);
+    ctx.fillStyle = "#f4ecdb";
+    ctx.font = '900 17px "Microsoft YaHei", sans-serif';
+    ctx.textAlign = "left";
+    ctx.fillText("✓ 角色 + 画面 + 风格", -82, -35);
+    ctx.fillStyle = "#221414";
+    ctx.font = '800 20px "Microsoft YaHei", sans-serif';
+    ctx.fillText("1. 谁在干嘛", -80, 0);
+    ctx.fillText("2. 什么镜头", -80, 32);
+    ctx.restore();
+  }
+
+  const data = parseHashData();
+  drawCrumpledPaper();
+
+  document.getElementById("badge-text").textContent = data.badge;
+  document.getElementById("badge-en").textContent = data.badgeEn || "AI FOR BEGINNERS";
+  document.getElementById("strip-1").textContent = data.line1;
+  const s2 = document.getElementById("strip-2");
+  s2.textContent = data.line2;
+  if (data.line2Color) s2.style.background = data.line2Color;
+
+  document.getElementById("l3-pre").textContent = data.line3Prefix || "";
+  const hl = document.getElementById("l3-hl");
+  hl.textContent = data.line3Highlight || "";
+  hl.style.display = data.line3Highlight ? "inline-block" : "none";
+  document.getElementById("l3-suf").textContent = data.line3Suffix || "";
+
+  const sub = document.getElementById("sub-strip");
+  sub.textContent = data.subline || "";
+  sub.style.display = data.subline ? "inline-flex" : "none";
+
+  const tag = document.getElementById("card-tag");
+  tag.textContent = data.rightTag || "";
+  tag.style.display = data.rightTag ? "block" : "none";
+  document.getElementById("card-caption").textContent = data.rightCaption || "";
+
+  const cmpEl = document.getElementById("card-compare");
+  const imgEl = document.getElementById("card-img");
+  const stCv = document.getElementById("stipple-canvas");
+  if (data.rightCompare && data.rightCompare.before && data.rightCompare.after) {
+    document.getElementById("cmp-before-img").src = data.rightCompare.before;
+    document.getElementById("cmp-after-img").src = data.rightCompare.after;
+    if (data.rightCompare.beforeLabel) document.getElementById("cmp-before-label").textContent = data.rightCompare.beforeLabel;
+    if (data.rightCompare.afterLabel) document.getElementById("cmp-after-label").textContent = data.rightCompare.afterLabel;
+    if (data.rightCompare.vsLabel) document.getElementById("cmp-vs").textContent = data.rightCompare.vsLabel;
+    cmpEl.style.display = "flex";
+    imgEl.style.display = "none";
+    stCv.style.display = "none";
+  } else if (data.rightImage) {
+    imgEl.src = data.rightImage;
+    imgEl.style.display = "block";
+    stCv.style.display = "none";
+  } else {
+    drawStippleRobotCard();
+  }
+
+  document.getElementById("ip-name").textContent = data.ipName || "你的频道名";
+  const ipTagEl = document.getElementById("ip-tagline");
+  ipTagEl.textContent = data.ipTagline || "";
+  ipTagEl.style.display = data.ipTagline ? "inline-block" : "none";
+  if (data.ipAvatar) {
+    document.getElementById("ip-avatar-img").src = data.ipAvatar;
+  }
+})();
+</script>
+</body>
+</html>

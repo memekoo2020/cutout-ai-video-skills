@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240">
+  <defs>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="1.4" fill="#132d4a" opacity="0.16" />
+    </pattern>
+  </defs>
+  <!-- 奶油剪纸底 -->
+  <rect width="240" height="240" fill="#e8e0d0" />
+  <rect width="240" height="240" fill="url(#dots)" />
+  <!-- 背后藏蓝剪纸星块 -->
+  <polygon points="120,16 146,72 208,78 160,120 174,182 120,150 66,182 80,120 32,78 94,72" fill="#132d4a" opacity="0.92" />
+  <!-- 复古剪纸白边机器人/创作者剪影 -->
+  <g transform="translate(0, 8)">
+    <!-- 白边外轮廓 -->
+    <rect x="62" y="54" width="116" height="88" rx="22" fill="#f3f2ee" />
+    <rect x="74" y="148" width="92" height="66" rx="20" fill="#f3f2ee" />
+    <circle cx="120" cy="34" r="13" fill="#f3f2ee" />
+    <rect x="114" y="42" width="12" height="16" fill="#f3f2ee" />
+    <!-- 主体深色剪纸 -->
+    <rect x="70" y="62" width="100" height="72" rx="16" fill="#221414" />
+    <rect x="82" y="156" width="76" height="58" rx="14" fill="#221414" />
+    <circle cx="120" cy="34" r="8" fill="#ef7200" />
+    <rect x="117" y="42" width="6" height="20" fill="#221414" />
+    <!-- 脸部奶油窗 -->
+    <rect x="82" y="74" width="76" height="48" rx="10" fill="#f4ecdb" />
+    <!-- 复古圆框眼镜 -->
+    <circle cx="103" cy="96" r="12" fill="none" stroke="#132d4a" stroke-width="4.5" />
+    <circle cx="137" cy="96" r="12" fill="none" stroke="#132d4a" stroke-width="4.5" />
+    <line x1="115" y1="96" x2="125" y2="96" stroke="#132d4a" stroke-width="4" />
+    <circle cx="103" cy="96" r="4" fill="#221414" />
+    <circle cx="137" cy="96" r="4" fill="#221414" />
+    <!-- 微笑 -->
+    <path d="M111,113 Q120,119 129,113" fill="none" stroke="#d41928" stroke-width="3.5" stroke-linecap="round" />
+    <!-- 胸口亮橙 AI 贴纸 -->
+    <g transform="translate(120, 182) rotate(-4)">
+      <rect x="-24" y="-15" width="48" height="30" rx="3" fill="#ef7200" />
+      <text x="0" y="7" text-anchor="middle" font-family="Arial Black, sans-serif" font-size="20" font-weight="900" fill="#100704">AI</text>
+    </g>
+  </g>
+</svg>

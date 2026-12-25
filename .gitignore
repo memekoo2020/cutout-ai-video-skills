@@ -1,0 +1,24 @@
+# Dependencies
+node_modules/
+
+# Secrets & local config
+.env
+.env.local
+.env.*.local
+
+# Cloned third-party engine (installed via npm run setup)
+vendor/
+
+# Local episode workspace & generated media
+episodes/
+assets/sfx/*.wav
+*.mp4
+*.mov
+*.wav
+
+# OS & temp files
+.DS_Store
+Thumbs.db
+tmp/
+*.rendering.mp4
+*.concat.mp4

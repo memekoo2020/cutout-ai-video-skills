@@ -1,0 +1,10 @@
+{
+  "totalSec": 15.0,
+  "fps": 30,
+  "totalFrames": 450,
+  "scenes": [
+    { "id": "s01", "label": "结果前置大钩子", "start": 0.0, "end": 4.82, "duration": 4.82 },
+    { "id": "s02", "label": "快闪抄作业卡示例", "start": 5.0, "end": 9.82, "duration": 4.82 },
+    { "id": "s03", "label": "开放式吐槽收口与下期钩子", "start": 10.0, "end": 15.0, "duration": 5.0 }
+  ]
+}

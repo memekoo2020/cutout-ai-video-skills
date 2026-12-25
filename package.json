@@ -1,0 +1,25 @@
+{
+  "name": "cutout-ai-video-skills",
+  "version": "1.0.0",
+  "description": "16:9 复古剪纸 AI 小白科普视频全流程 Agent Skills 套件与纯 Node 制作工具链",
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "doctor": "node scripts/doctor.mjs",
+    "install-skills": "node scripts/install-skills.mjs",
+    "gen-sfx": "node scripts/gen-sfx.mjs",
+    "cover": "node templates/cover/render-cover.mjs",
+    "tts": "node scripts/tts-gemini.mjs",
+    "merge-audio": "node scripts/merge-audio.mjs",
+    "mix-audio": "node scripts/mix-audio.mjs",
+    "render": "node scripts/render-parallel.mjs"
+  },
+  "dependencies": {
+    "@google/genai": "^1.0.0",
+    "dotenv": "^16.4.7"
+  }
+}
